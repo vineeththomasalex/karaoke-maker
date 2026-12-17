@@ -1,0 +1,25 @@
+{
+  "name": "karaoke-maker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8850 --strictPort",
+    "build": "node scripts/copy-runtime.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8851 --strictPort",
+    "copy-runtime": "node scripts/copy-runtime.mjs",
+    "test:dsp": "node --experimental-strip-types --test tests/dsp.test.ts",
+    "test:ui": "playwright test",
+    "test": "npm run test:dsp && npm run test:ui"
+  },
+  "dependencies": {
+    "fft.js": "4.0.4",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

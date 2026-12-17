@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+THESIS: One song, two versions. Listen first; make a karaoke version without uploading audio.
+OWN-WORLD: Existing cool-neutral workspace, Segoe UI, restrained blue selection, native audio controls.
+STORY: Try a ready sample, choose a local WAV, then compare and download its karaoke version.
+FIRST VIEWPORT: Compact heading, local-file action, and a single library of paired song cards.
+FORM: The confirmed song-card workflow, preserving the incumbent visual system.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Make karaoke from a WAV in your browser. Compare original and karaoke at the same position, without uploading your audio.">
+  <title>Karaoke maker</title>
+</head>
+<body>
+  <a class="skip-link" href="#songs-heading">Skip to songs</a>
+  <div class="workspace">
+    <header class="page-header">
+      <div>
+        <h1>Karaoke maker</h1>
+        <p class="subtitle">Your song. With or without the vocals.</p>
+      </div>
+      <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Audio stays on your device</span>
+    </header>
+
+    <main>
+      <section id="drop-zone" class="upload" aria-labelledby="upload-heading">
+        <div class="upload-description">
+          <h2 id="upload-heading">Make a karaoke version</h2>
+          <p>Drop one WAV here, or choose a file. Shorter than 10 minutes, up to 256 MiB.</p>
+        </div>
+        <button id="choose-file" class="button primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>
+          Choose WAV
+        </button>
+        <input id="file-input" type="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+        <p class="upload-note">Runs locally on your CPU. The AI models download on first use; processing can take several minutes. Keep this tab open.</p>
+      </section>
+
+      <div id="input-error" class="notice error" role="alert" hidden></div>
+      <section id="processing" class="processing" aria-labelledby="processing-title" hidden>
+        <div class="processing-heading">
+          <div class="processing-description">
+            <h2 id="processing-title">Preparing your song</h2>
+            <p id="processing-file"></p>
+          </div>
+          <button id="cancel" class="button" type="button">Cancel</button>
+        </div>
+        <div class="progress-label">
+          <span id="processing-message" role="status" aria-live="polite"></span>
+          <span id="processing-count"></span>
+        </div>
+        <progress id="processing-progress" aria-label="Current processing stage"></progress>
+        <p class="processing-note">Progress is for the current stage. You can listen to a sample while this runs.</p>
+      </section>
+      <p id="activity" class="activity" role="status" aria-live="polite" hidden></p>
+
+      <section class="library" aria-labelledby="songs-heading">
+        <div class="library-header">
+          <div>
+            <h2 id="songs-heading" tabindex="-1">Songs <span id="song-count" class="song-count"></span></h2>
+            <p>Pick Original or Karaoke to listen. Switch versions without losing your place.</p>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <span class="visually-hidden">Find a song</span>
+            <input id="search" type="search" placeholder="Find a song..." autocomplete="off">
+          </label>
+        </div>
+        <div id="catalog-error" class="notice error" hidden>
+          <span id="catalog-error-message" role="alert"></span>
+          <button id="retry-catalog" class="button" type="button">Retry samples</button>
+        </div>
+        <p id="catalog-status" class="empty-state" role="status">Loading ready-to-listen samples...</p>
+        <ul id="songs" class="song-list" aria-label="Original and karaoke song pairs"></ul>
+        <p id="no-matches" class="empty-state" role="status" hidden>No matching songs. Try another title or clear the search.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Your files and results live only in this tab. Download what you want to keep before closing it.</p>
+      <p>AI separation can leave some vocals or change instruments. Samples are ready-made compressed previews; their sources and licenses are listed on each card.</p>
+    </footer>
+    <noscript><p class="notice error">Enable JavaScript to play paired samples and process WAV files locally.</p></noscript>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
