@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "auld-lang-syne",
+      "title": "Auld Lang Syne",
+      "artist": "Frank C. Stanley",
+      "style": "Historic vocal / traditional song",
+      "license": "Public domain in the United States; see source for other territories",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg",
+      "aiGenerated": false,
+      "note": "1910 recording. Digitization: UCSB Cylinder Audio Archive, Cylinder 4410; click removal by Adam Cuerden. Experimental separation; recording noise and residual vocals may remain.",
+      "original": "samples/auld-lang-syne-original.ogg",
+      "karaoke": "samples/auld-lang-syne-karaoke.ogg",
+      "duration": 141.54570833333332
+    },
+    {
+      "id": "war",
+      "title": "War",
+      "artist": "Maarten Schellekens",
+      "style": "Contemporary vocal song",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/war-2/",
+      "aiGenerated": false,
+      "note": "Released in 2025. Experimental separation; residual vocals and instrument artifacts are possible.",
+      "original": "samples/war-original.ogg",
+      "karaoke": "samples/war-karaoke.ogg",
+      "duration": 129.48545833333333
+    },
+    {
+      "id": "holizna-ballad",
+      "title": "Ballad of the Last Song Writer",
+      "artist": "HoliznaCC0",
+      "style": "Folk-rock / singer-songwriter",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/everything-hurts/ballad-of-the-last-song-writer/",
+      "aiGenerated": false,
+      "note": "Recorded in 2011; released in 2023. Experimental separation; residual vocals and instrument artifacts are possible.",
+      "original": "samples/holizna-ballad-original.ogg",
+      "karaoke": "samples/holizna-ballad-karaoke.ogg",
+      "duration": 335.8040833333333
+    },
+    {
+      "id": "echoes-ai-rock",
+      "title": "Echoes of Connection",
+      "artist": "AI-generated; published by Jamespetts",
+      "style": "AI rock",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://archive.org/details/ai-rock-music",
+      "aiGenerated": true,
+      "note": "AI-generated. Jamespetts is the collection uploader, not an asserted human singer or composer. The original and accompaniment use the same pre-existing headroom adjustment.",
+      "original": "samples/echoes-ai-rock-original.ogg",
+      "karaoke": "samples/echoes-ai-rock-karaoke.ogg",
+      "duration": 158.59229166666665
+    },
+    {
+      "id": "wikipedia-ai-song",
+      "title": "Wikipedia Song",
+      "artist": "Nesnad / AI-generated music",
+      "style": "Short AI vocal demonstration",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac",
+      "aiGenerated": true,
+      "note": "AI-generated music; lyrics supplied by uploader Nesnad. A short demonstration, not a full-length studio track.",
+      "original": "samples/wikipedia-ai-song-original.ogg",
+      "karaoke": "samples/wikipedia-ai-song-karaoke.ogg",
+      "duration": 41.71997916666667
+    },
+    {
+      "id": "army-choral-march",
+      "title": "The Army Goes Rolling Along",
+      "artist": "United States Army Ceremonial Band",
+      "style": "Military march / instrumental control",
+      "license": "Public domain in the United States (U.S. government work)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Army_goes_rolling_along.ogg",
+      "aiGenerated": false,
+      "note": "Instrumental control / little vocal detected: the estimated vocal stem was essentially silent. This pair is not evidence of vocal-removal quality. U.S. public-domain status is not a worldwide claim.",
+      "original": "samples/army-choral-march-original.ogg",
+      "karaoke": "samples/army-choral-march-karaoke.ogg",
+      "duration": 65.3333125
+    },
+    {
+      "id": "navy-solo-vocal",
+      "title": "America the Beautiful",
+      "artist": "United States Navy Band featuring Courtney Williams",
+      "style": "Solo vocal / concert-band anthem",
+      "license": "Public domain in the United States",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:America_the_Beautiful_(male_vocalist)_-_United_States_Navy_Band.opus",
+      "aiGenerated": false,
+      "note": "Solo vocalist: Courtney Williams. Official U.S. Navy performance. U.S. public-domain status is not a worldwide claim. Experimental separation.",
+      "original": "samples/navy-solo-vocal-original.ogg",
+      "karaoke": "samples/navy-solo-vocal-karaoke.ogg",
+      "duration": 225.57866666666666
+    }
+  ]
+}

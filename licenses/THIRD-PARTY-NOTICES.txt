@@ -1,0 +1,211 @@
+KARAOKE MAKER - THIRD-PARTY NOTICES
+
+The software, models, and recordings below have distinct rights and licenses.
+The application's own license does not replace these terms. Source links are
+provided for attribution and provenance; inclusion does not imply endorsement.
+License filenames below are in this same licenses directory.
+
+1. SPLEETER PRETRAINED MODELS
+
+Distributed files: models/vocals.onnx and models/accompaniment.onnx
+Model: Spleeter 2-stem, fp16 ONNX conversion distributed by sherpa-onnx
+Original model and project: Deezer Spleeter
+Copyright (c) 2019-present, Deezer SA.
+License: MIT; full text in spleeter-MIT.txt
+
+Original project:
+https://github.com/deezer/spleeter
+
+Spleeter's paper explicitly states that its source code and pretrained models
+are distributed under an MIT license:
+https://github.com/deezer/spleeter/blob/master/paper.md
+
+Converted model distribution:
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/source-separation-models
+https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2
+
+The two distributed ONNX files are unchanged copies from that converted fp16
+model distribution. Their byte counts and SHA-256 digests are recorded in the
+application's src/models.json. The MIT rights for the original pretrained
+weights are distinct from the Apache-2.0 conversion/reference-code license.
+
+2. SHERPA-ONNX CONVERSION AND SEPARATION REFERENCE
+
+Project: sherpa-onnx
+Copyright (c) 2025 Xiaomi Corporation
+scripts/spleeter/separate_onnx.py credits Fangjun Kuang.
+License: Apache License 2.0; full text in sherpa-onnx-Apache-2.0.txt
+Reference revision: 0dc98a4e00cfdc3a69ab8ef27b3bb6aa8c96cc33
+
+Reference files:
+https://github.com/k2-fsa/sherpa-onnx/blob/0dc98a4e00cfdc3a69ab8ef27b3bb6aa8c96cc33/scripts/spleeter/separate_onnx.py
+https://github.com/k2-fsa/sherpa-onnx/blob/0dc98a4e00cfdc3a69ab8ef27b3bb6aa8c96cc33/sherpa-onnx/csrc/offline-source-separation-spleeter-impl.h
+
+Modification notice: Karaoke Maker adapts the reference separation and
+reconstruction procedure into browser TypeScript, using ONNX Runtime Web
+and fft.js rather than the upstream Python/C++ execution environment.
+The browser adaptation is not the unmodified upstream implementation.
+Native sherpa-onnx executables and its Python environment are not distributed
+with this static site.
+
+3. KALDI-NATIVE-FBANK SIGNAL-PROCESSING REFERENCE
+
+Project: kaldi-native-fbank, including code copied/modified from Kaldi
+License: Apache License 2.0; full text in kaldi-native-fbank-Apache-2.0.txt
+Reference revision: 35c3c6ac94eac133c8accd1f8a49f05baee550fa
+
+stft.cc and istft.cc:
+Copyright (c) 2025 Xiaomi Corporation (authors: Fangjun Kuang)
+
+feature-window.cc:
+Copyright 2009-2011 Karel Vesely; Petr Motlicek; Microsoft Corporation
+          2013-2016 Johns Hopkins University (author: Daniel Povey)
+               2014 IMSL, PKU-HKUST (author: Wei Shi)
+Copyright (c) 2022 Xiaomi Corporation (authors: Fangjun Kuang)
+This file is copied/modified from kaldi/src/feat/feature-window.cc.
+
+Reference files:
+https://github.com/csukuangfj/kaldi-native-fbank/blob/35c3c6ac94eac133c8accd1f8a49f05baee550fa/kaldi-native-fbank/csrc/stft.cc
+https://github.com/csukuangfj/kaldi-native-fbank/blob/35c3c6ac94eac133c8accd1f8a49f05baee550fa/kaldi-native-fbank/csrc/istft.cc
+https://github.com/csukuangfj/kaldi-native-fbank/blob/35c3c6ac94eac133c8accd1f8a49f05baee550fa/kaldi-native-fbank/csrc/feature-window.cc
+
+Modification notice: the browser's windowing, STFT, and inverse-STFT routines
+are TypeScript adaptations using fft.js, rather than the original C++ library.
+
+4. ONNX RUNTIME WEB
+
+Packages: onnxruntime-web 1.31.1 and onnxruntime-common 1.31.1
+Copyright (c) Microsoft Corporation
+License: MIT; full text in onnxruntime-MIT.txt
+
+Distributed runtime includes the browser JavaScript API and the unmodified
+ort/ort-wasm-simd-threaded.mjs and ort/ort-wasm-simd-threaded.wasm assets.
+
+Upstream source and corresponding release:
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
+
+The complete, unmodified upstream third-party notice collection is included
+in onnxruntime-ThirdPartyNotices.txt. It includes notices for components used
+by different ONNX Runtime builds; listing a native backend there does not
+assert that this browser-only build contains that backend.
+
+Source for bundled open-source components can be obtained from the release
+above and its pinned dependency sources:
+https://github.com/microsoft/onnxruntime/blob/v1.31.1/cmake/deps.txt
+
+In particular, the Eigen source referenced by that release is available at:
+https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33
+https://github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33/eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip
+Its MPL-2.0 terms are preserved in onnxruntime-ThirdPartyNotices.txt.
+
+5. FFT.JS
+
+Package: fft.js 4.0.4
+Copyright Fedor Indutny, 2017.
+License: MIT; full text in fft.js-MIT.txt
+Project: https://github.com/indutny/fft.js
+The license text is reproduced from the installed package's README.
+
+6. SAMPLE RECORDINGS
+
+The sample catalog contains only the seven recordings listed below, each
+paired with an estimated accompaniment made using the Spleeter 2-stem model.
+Both sides are full-length stereo Ogg Opus at 48 kHz, encoded at 192 kbps
+with matching settings and timing. Existing common headroom adjustments
+are retained; no additional independent normalization was applied.
+Embedded source metadata was stripped; credits and rights are retained here
+and in samples/manifest.json.
+
+The accompaniment is a processed derivative, not an official instrumental
+release or a guarantee of complete vocal removal. Residual vocals, reduced
+high-frequency detail, and instrument artifacts are possible.
+
+CC0 legal text: CC0-1.0.txt
+CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/
+
+Public-domain statements below describe the stated U.S. rights basis.
+They are not claims of public-domain status in every jurisdiction.
+Public-domain and CC0 status do not imply endorsement or waive unrelated
+trademark, publicity, or other third-party rights.
+
+6.1 Auld Lang Syne
+
+Catalog ID: auld-lang-syne
+Performer: Frank C. Stanley
+Recording: 1910; Indestructible Record #1267
+Lyrics: Robert Burns (1759-1796)
+Digitization: UCSB Cylinder Audio Archive, Cylinder 4410
+Click removal: Wikimedia Commons contributor Adam Cuerden
+Rights: public domain in the United States; see the source page for its
+additional, territory-dependent explanation of the underlying work.
+Source: https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg
+AI-generated: no
+
+6.2 War
+
+Catalog ID: war
+Artist: Maarten Schellekens
+Release: May 20, 2025
+Rights: CC0 1.0 Universal, explicitly identified on the individual track page
+Source: https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/war-2/
+AI-generated: no, as identified on the source page
+
+6.3 Ballad of the Last Song Writer
+
+Catalog ID: holizna-ballad
+Artist: HoliznaCC0
+Recorded: 2011, according to the album description
+Release: January 29, 2023
+Rights: CC0 1.0 Universal, explicitly identified on the individual track page
+Source: https://freemusicarchive.org/music/holiznacc0/everything-hurts/ballad-of-the-last-song-writer/
+AI-generated: no
+
+6.4 Echoes of Connection
+
+Catalog ID: echoes-ai-rock
+Collection: AI Rock Music
+Collection uploader: Jamespetts
+Rights: CC0 1.0 Universal, declared by the collection containing this file
+Source: https://archive.org/details/ai-rock-music
+AI-generated: yes
+An individual human composer or singer is not specified. The uploader credit
+must not be treated as a claim that Jamespetts sang or composed the recording.
+
+6.5 Wikipedia Song
+
+Catalog ID: wikipedia-ai-song
+Uploader and supplied lyrics: Nesnad
+Music: AI-generated, as described by the uploader
+Rights: CC0 1.0 Universal, explicitly dedicated by the uploader
+Source: https://commons.wikimedia.org/wiki/File:Wikipedia_song_-_ai_generated_-_tencent_-_made_in_march_2026.flac
+AI-generated: yes
+This is the complete short demonstration, not a full-length studio track.
+
+6.6 The Army Goes Rolling Along
+
+Catalog ID: army-choral-march
+Performer: United States Army Ceremonial Band
+Recording: circa 2006, as stated on the source page
+Rights: public domain in the United States as an official U.S. government work
+Source: https://commons.wikimedia.org/wiki/File:Army_goes_rolling_along.ogg
+AI-generated: no
+Instrumental control / little vocal detected: the estimated vocal stem was
+essentially silent. This pair is not evidence of vocal-removal quality.
+
+6.7 America the Beautiful
+
+Catalog ID: navy-solo-vocal
+Performer: United States Navy Band
+Solo vocalist: Courtney Williams
+Exact recording date: not specified by the source
+Rights: public domain in the United States. The source separately documents
+the composition, lyrics, and official U.S. Navy performance/recording.
+Source: https://commons.wikimedia.org/wiki/File:America_the_Beautiful_(male_vocalist)_-_United_States_Navy_Band.opus
+AI-generated: no
+
+7. YOUR AUDIO
+
+These sample rights do not grant permission to use unrelated recordings.
+Only process or share audio for which you have the necessary rights.
+User-selected audio and generated personal results are not distributed as
+part of this sample library.
