@@ -1,12 +1,18 @@
 # Karaoke Maker
 
 A browser-only karaoke experiment for static hosting, including GitHub Pages.
-Each song has one card with **Original / Karaoke** playback. Try the seven
+Each song has one card with **Original / Karaoke** playback. Try the five
 included songs, or choose your own WAV and process it locally with a progress
 indicator. No account, API key, audio upload, backend, or installed audio tool
 is required.
 
-## Your audio stays in the browser
+The dark studio interface offers a focused A/B player.
+Open **Source, license & track details** on a sample to see its provenance and
+format notes. Playback decoration respects reduced-motion preferences.
+
+## Your audio stays on your device
+
+Your files are processed locally and are never uploaded.
 
 Choose an uncompressed **PCM or IEEE-float WAV**, mono or stereo, **shorter than
 600 seconds** and **no larger than 256 MiB**. Compressed WAV formats and other
@@ -31,10 +37,9 @@ pipeline uses a spectral band of roughly **11 kHz**, so generated accompaniment
 can lose high-frequency detail. Processing time and memory use depend on the
 browser, device, and recording length; start with a short file.
 
-The sample library preserves all seven full recordings as aligned, stereo
-192 kbps Ogg Opus pairs, about **50.54 MiB** of audio in total. Two examples are
-explicitly labelled AI-generated. The Army march is an **instrumental control /
-little vocal detected**, not a vocal-removal success claim. The sample
+The sample library preserves all five full recordings as aligned, stereo
+192 kbps Ogg Opus pairs, about **41.02 MiB** of audio in total. Two examples are
+explicitly labelled AI-generated. The sample
 accompaniments were prepared in advance with Spleeter; they are not browser
 performance benchmarks. Playback requires a browser with Ogg Opus support.
 
@@ -62,7 +67,7 @@ to the site's static host; no server-side processing is needed. Keep the
 `models`, `ort`, `samples`, and `licenses` folders in the deployed output.
 Changing the deployment subpath requires updating the Vite base consistently.
 
-`public/samples/manifest.json` contains the seven paired sample entries.
+`public/samples/manifest.json` contains the five paired sample entries.
 Its audio URLs are relative to the site base. `src/models.json` records the
 distributed models and their hashes. Keep personal recordings, uncompressed
 source audio, development scratch files, and locally generated user results

@@ -22,6 +22,7 @@ export class PairedAudioPlayer {
   readonly comparisonAudio = document.createElement("audio");
   private readonly status = document.createElement("p");
   private readonly retry = document.createElement("button");
+  private readonly modeLabel = document.createElement("span");
   private graph?: { context: AudioContext; original: GainNode; karaoke: GainNode };
   private pair: AudioPair | null = null;
   private mode: ListeningMode = "original";
@@ -45,7 +46,14 @@ export class PairedAudioPlayer {
     this.retry.type = "button";
     this.retry.textContent = "Reload audio";
     this.retry.hidden = true;
-    this.element.append(this.audio, this.comparisonAudio, this.status, this.retry);
+    const heading = document.createElement("div");
+    heading.className = "player-heading";
+    this.modeLabel.className = "player-mode";
+    const hint = document.createElement("span");
+    hint.className = "player-hint";
+    hint.textContent = "One song. Two perspectives.";
+    heading.append(this.modeLabel, hint);
+    this.element.append(heading, this.audio, this.comparisonAudio, this.status, this.retry);
     this.retry.addEventListener("click", () => {
       if (this.pair) this.select(this.pair, this.mode, false);
     });
@@ -259,6 +267,8 @@ export class PairedAudioPlayer {
     if (this.status.textContent !== message) this.status.textContent = message;
     this.status.classList.toggle("is-error", Boolean(issue));
     this.retry.hidden = !issue;
+    this.element.dataset.playing = String(!this.audio.paused && ready);
+    this.modeLabel.textContent = `${issue ? "Audio unavailable" : !ready ? "Preparing" : this.audio.paused ? "Paused" : "Playing"} / ${this.mode === "original" ? "Original" : "Karaoke"}`;
     this.onChange({ id: this.pair?.id ?? null, mode: this.mode, ready, playing: !this.audio.paused, message, error: Boolean(issue) });
   }
 }

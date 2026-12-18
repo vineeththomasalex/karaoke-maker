@@ -21,7 +21,6 @@ const processing = element("processing", HTMLElement);
 const progress = element("processing-progress", HTMLProgressElement);
 const inputError = element("input-error", HTMLDivElement);
 const activity = element("activity", HTMLParagraphElement);
-
 interface Song extends AudioPair {
   duration: number;
   artist: string;
@@ -79,6 +78,7 @@ function updatePlayer(state: PlayerState): void {
   for (const card of cards.values()) {
     const selected = card.song.id === state.id;
     card.item.classList.toggle("selected", selected);
+    card.item.classList.toggle("playing", selected && state.playing && state.ready);
     card.original.setAttribute("aria-pressed", String(selected && state.mode === "original"));
     card.karaoke.setAttribute("aria-pressed", String(selected && state.mode === "karaoke"));
     card.karaoke.disabled = selected && !state.ready && state.mode !== "karaoke";
@@ -109,12 +109,23 @@ function addSong(song: Song, prepend = false): SongCard {
   const article = document.createElement("article");
   article.setAttribute("aria-labelledby", `title-${song.id}`);
   const header = text("div", "", "song-heading");
+  const sleeve = text("div", "", "record-sleeve");
+  sleeve.setAttribute("aria-hidden", "true");
+  sleeve.dataset.tone = String(cards.size % 4);
+  const disc = text("span", "", "record-disc");
+  disc.append(text("span", "", "record-center"));
+  sleeve.append(disc);
   const identity = text("div", "", "song-identity");
   const title = text("h3", song.title);
   title.id = `title-${song.id}`;
-  identity.append(title, text("p", `${song.artist} / ${song.style} / ${formatDuration(song.duration)}`, "song-meta"));
-  const kind = text("span", song.sample ? "Ready sample" : "Your song", "song-kind");
-  header.append(identity, kind);
+  identity.append(title, text("p", song.artist, "song-artist"));
+  const meta = text("p", "", "song-meta");
+  const kind = text("span", song.sample
+    ? song.sample.aiGenerated ? "AI-generated sample" : "Artist recording" : "Your song", "song-kind");
+  if (song.sample?.aiGenerated) kind.classList.add("ai-label");
+  meta.append(kind, text("span", formatDuration(song.duration), "song-duration"));
+  identity.append(meta);
+  header.append(sleeve, identity);
   const controls = text("div", "", "song-actions");
   const toggle = text("div", "", "listening-switch");
   toggle.setAttribute("role", "group");
@@ -125,21 +136,34 @@ function addSong(song: Song, prepend = false): SongCard {
     button.type = "button";
     button.setAttribute("aria-pressed", "false");
   }
+  for (const [button, letter] of [[original, "A"], [karaoke, "B"]] as const) {
+    const key = text("span", letter, "mode-key");
+    key.setAttribute("aria-hidden", "true");
+    button.prepend(key);
+  }
   toggle.append(original, karaoke);
-  const download = text("a", song.sample ? "Download karaoke preview" : "Download karaoke WAV", "download-link");
+  const download = text("a", song.sample ? "Download preview" : "Download WAV", "download-link");
+  download.setAttribute("aria-label", song.sample ? "Download karaoke preview" : "Download karaoke WAV");
+  download.title = song.sample ? "Download the compressed karaoke preview" : "Download your karaoke WAV";
   download.href = song.karaoke;
   download.download = song.downloadName;
   controls.append(toggle, download);
   const playerSlot = text("div", "", "player-slot");
   article.append(header, controls, playerSlot);
   if (song.sample) {
+    if (/\binstrumental control\b/i.test(`${song.style} ${song.note ?? ""}`))
+      article.append(text("p", "Instrumental control / not a vocal-removal demo", "control-warning"));
+    const details = document.createElement("details");
+    details.className = "song-details";
+    details.append(text("summary", "Source, license & track details"));
     const credits = text("p", "", "song-credits");
-    credits.append(text("span", song.sample.aiGenerated ? "AI-generated sample" : "Artist recording", "sample-label"));
-    credits.append(document.createTextNode(" / "), externalLink("Source", song.sample.sourceUrl), document.createTextNode(" / "));
+    credits.append(externalLink("Source", song.sample.sourceUrl), document.createTextNode(" / "));
     if (song.sample.licenseUrl) credits.append(externalLink(song.sample.license, song.sample.licenseUrl));
     else credits.append(document.createTextNode(song.sample.license));
-    article.append(credits);
-    article.append(text("p", "Compressed listening previews, not lossless WAV originals.", "song-note"));
+    details.append(credits, text("p", song.style, "song-note"));
+    details.append(text("p", "Compressed listening previews, not lossless WAV originals.", "song-note"));
+    if (song.note) details.append(text("p", song.note, "song-note"));
+    article.append(details);
   } else {
     const footer = text("div", "", "local-footer");
     const remove = text("button", "Remove", "text-button");
@@ -157,7 +181,7 @@ function addSong(song: Song, prepend = false): SongCard {
     footer.append(text("span", "Only in this tab / WAV export", "song-note"), remove);
     article.append(footer);
   }
-  if (song.note) article.append(text("p", song.note, "song-note"));
+  if (!song.sample && song.note) article.append(text("p", song.note, "song-note"));
   item.append(article);
   const card = { song, item, original, karaoke, playerSlot };
   cards.set(song.id, card);
@@ -245,7 +269,10 @@ async function loadCatalog(): Promise<void> {
   status.hidden = false;
   status.textContent = "Loading ready-to-listen samples...";
   try {
-    const response = await fetch(new URL("samples/manifest.json", base), { signal: AbortSignal.timeout(15000) });
+    const response = await fetch(new URL("samples/manifest.json", base), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000)
+    });
     if (!response.ok) throw new Error(`The sample catalog returned HTTP ${response.status}.`);
     const catalog = parseCatalog(await response.json());
     for (const sample of catalog.songs) {

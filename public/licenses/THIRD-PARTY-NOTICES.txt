@@ -108,7 +108,7 @@ The license text is reproduced from the installed package's README.
 
 6. SAMPLE RECORDINGS
 
-The sample catalog contains only the seven recordings listed below, each
+The sample catalog contains only the five recordings listed below, each
 paired with an estimated accompaniment made using the Spleeter 2-stem model.
 Both sides are full-length stereo Ogg Opus at 48 kHz, encoded at 192 kbps
 with matching settings and timing. Existing common headroom adjustments
@@ -128,20 +128,7 @@ They are not claims of public-domain status in every jurisdiction.
 Public-domain and CC0 status do not imply endorsement or waive unrelated
 trademark, publicity, or other third-party rights.
 
-6.1 Auld Lang Syne
-
-Catalog ID: auld-lang-syne
-Performer: Frank C. Stanley
-Recording: 1910; Indestructible Record #1267
-Lyrics: Robert Burns (1759-1796)
-Digitization: UCSB Cylinder Audio Archive, Cylinder 4410
-Click removal: Wikimedia Commons contributor Adam Cuerden
-Rights: public domain in the United States; see the source page for its
-additional, territory-dependent explanation of the underlying work.
-Source: https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg
-AI-generated: no
-
-6.2 War
+6.1 War
 
 Catalog ID: war
 Artist: Maarten Schellekens
@@ -150,7 +137,7 @@ Rights: CC0 1.0 Universal, explicitly identified on the individual track page
 Source: https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/war-2/
 AI-generated: no, as identified on the source page
 
-6.3 Ballad of the Last Song Writer
+6.2 Ballad of the Last Song Writer
 
 Catalog ID: holizna-ballad
 Artist: HoliznaCC0
@@ -160,7 +147,7 @@ Rights: CC0 1.0 Universal, explicitly identified on the individual track page
 Source: https://freemusicarchive.org/music/holiznacc0/everything-hurts/ballad-of-the-last-song-writer/
 AI-generated: no
 
-6.4 Echoes of Connection
+6.3 Echoes of Connection
 
 Catalog ID: echoes-ai-rock
 Collection: AI Rock Music
@@ -171,7 +158,7 @@ AI-generated: yes
 An individual human composer or singer is not specified. The uploader credit
 must not be treated as a claim that Jamespetts sang or composed the recording.
 
-6.5 Wikipedia Song
+6.4 Wikipedia Song
 
 Catalog ID: wikipedia-ai-song
 Uploader and supplied lyrics: Nesnad
@@ -181,18 +168,7 @@ Source: https://commons.wikimedia.org/wiki/File:Wikipedia_song_-_ai_generated_-_
 AI-generated: yes
 This is the complete short demonstration, not a full-length studio track.
 
-6.6 The Army Goes Rolling Along
-
-Catalog ID: army-choral-march
-Performer: United States Army Ceremonial Band
-Recording: circa 2006, as stated on the source page
-Rights: public domain in the United States as an official U.S. government work
-Source: https://commons.wikimedia.org/wiki/File:Army_goes_rolling_along.ogg
-AI-generated: no
-Instrumental control / little vocal detected: the estimated vocal stem was
-essentially silent. This pair is not evidence of vocal-removal quality.
-
-6.7 America the Beautiful
+6.5 America the Beautiful
 
 Catalog ID: navy-solo-vocal
 Performer: United States Navy Band

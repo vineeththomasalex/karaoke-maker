@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const baseURL = (process.env.KARAOKE_BASE_URL ?? "http://127.0.0.1:8850/karaoke-maker/").replace(/\/?$/, "/");
 const appOrigin = new URL(baseURL).origin;
 test.use({ baseURL });
+test.beforeEach(async ({ page }) => {
+  await page.routeWebSocket((url) => url.host === new URL(baseURL).host, () => {});
+});
 
 function wav(seconds = 4, sampleRate = 8000, channels = 1): Buffer {
   return wavFrames(seconds * sampleRate, sampleRate, channels);
@@ -94,6 +97,7 @@ test("samples are labelled and lazy; native A/B transport stays synchronized", a
   await page.goto("./");
   await expect(page.locator(".song-card")).toHaveCount(2);
   await expect(page.getByText("AI-generated sample", { exact: true })).toBeVisible();
+  await page.locator(".song-card").first().locator("summary").click();
   await expect(page.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://example.com/license");
   expect(audioRequests).toHaveLength(0);
   expect(modelRequests).toHaveLength(0);
@@ -117,6 +121,17 @@ test("samples are labelled and lazy; native A/B transport stays synchronized", a
   }))).toEqual({ paused: true, time: 3, rate: 1.25, volume: 0.4, muted: true });
   await first.getByRole("button", { name: "Karaoke", exact: true }).click();
   await expect(first.getByRole("button", { name: "Karaoke", exact: true })).toHaveAttribute("aria-pressed", "true");
+  expect(await first.getByRole("button", { name: "Karaoke", exact: true }).evaluate((button) => {
+    const luminance = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3)
+      .map(Number).map((value) => {
+        const channel = value / 255;
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+    const style = getComputedStyle(button);
+    const foreground = luminance(style.color);
+    const background = luminance(style.backgroundColor);
+    return (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+  })).toBeGreaterThanOrEqual(4.5);
   expect(await page.locator("audio[controls]").evaluate((audio: HTMLAudioElement) => ({ src: audio.src, time: audio.currentTime, paused: audio.paused })))
     .toEqual({ src: before, time: 3, paused: true });
   await page.locator("audio[controls]").evaluate((audio: HTMLAudioElement) => audio.play());
@@ -245,18 +260,62 @@ test("a failed catalog is explicit and recoverable without blocking local input"
   await expect(page.locator("#catalog-error")).toBeHidden();
 });
 
-test("desktop and mobile layouts retain visible controls without horizontal overflow", async ({ page }, testInfo) => {
+test("dark studio preserves privacy, disclosures and reduced-motion behavior", async ({ page }) => {
   await samples(page);
+  await page.route("**/samples/manifest.json", (route) => route.fulfill({
+    json: { ...catalog, songs: [catalog.songs[0], {
+      ...catalog.songs[1], style: "Instrumental control",
+      note: "Instrumental control / little vocal detected. This pair is not evidence of vocal-removal quality."
+    }] }
+  }));
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("./");
-  await expect(page.locator(".song-card")).toHaveCount(2);
-  for (const [width, height, scheme] of [[1280, 900, "light"], [390, 844, "light"], [390, 844, "dark"]] as const) {
+  await expect(page.locator(".upload-description")).toContainText("Your audio stays on your device.");
+  await expect(page.locator(".upload-description")).toContainText("Your files are never uploaded.");
+  await expect(page.locator("#theme-toggle")).toHaveCount(0);
+  expect(await page.locator("html").evaluate((node) => getComputedStyle(node).colorScheme)).toBe("dark");
+  const first = page.locator(".song-card").first();
+  const details = first.locator("details");
+  await expect(details).not.toHaveAttribute("open");
+  await expect(page.getByText("AI-generated sample", { exact: true })).toBeVisible();
+  await expect(page.getByText("Instrumental control / not a vocal-removal demo", { exact: true })).toBeVisible();
+  await details.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveAttribute("open", "");
+  await expect(details.getByRole("link", { name: "Source", exact: true })).toBeVisible();
+  await expect(details.getByText("Compressed listening previews, not lossless WAV originals.")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(details).not.toHaveAttribute("open");
+  await first.getByRole("button", { name: "Original", exact: true }).click();
+  await expect(first).toHaveClass(/playing/);
+  expect(await first.locator(".record-disc").evaluate((node) => getComputedStyle(node).animationName)).toBe("none");
+  await page.locator("audio[controls]").evaluate((audio: HTMLAudioElement) => audio.pause());
+  await expect(first).not.toHaveClass(/playing/);
+  await expect(first.locator(".player-mode")).toHaveText("Paused / Original");
+  const background = await page.locator("html").evaluate((node) => getComputedStyle(node).backgroundColor);
+  await page.emulateMedia({ colorScheme: "dark" });
+  expect(await page.locator("html").evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(background);
+});
+
+test("desktop and mobile layouts retain visible controls without horizontal overflow", async ({ page }, testInfo) => {
+  await page.goto("./");
+  await expect(page.locator(".song-card").first()).toBeVisible();
+  for (const [width, height, scheme] of [[1440, 1000, "light"], [390, 844, "light"], [390, 844, "dark"], [320, 740, "light"]] as const) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    expect(await page.locator("html").evaluate((node) => getComputedStyle(node).colorScheme)).toBe("dark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.getByRole("button", { name: "Choose WAV", exact: true })).toBeVisible();
     await expect(page.getByRole("searchbox", { name: "Find a song" })).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath(`songs-${width}-${scheme}.png`), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath(`songs-${width}-os-${scheme}.png`), fullPage: true });
   }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const first = page.locator(".song-card").first();
+  await first.getByRole("button", { name: "Karaoke", exact: true }).click();
+  await expect(first.locator(".player-status")).toContainText("Same position");
+  await page.screenshot({ path: testInfo.outputPath("studio-active-desktop.png"), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await first.screenshot({ path: testInfo.outputPath("studio-active-mobile.png") });
 });
 
 test("real worker processes the reference WAV locally, cancels and retries", async ({ page, context }, testInfo) => {
@@ -269,7 +328,6 @@ test("real worker processes the reference WAV locally, cancels and retries", asy
     url: request.url(), method: request.method(), bodyBytes: request.postDataBuffer()?.byteLength ?? 0
   }));
   page.on("worker", (worker) => workers.push(worker.url()));
-  await page.routeWebSocket((url) => url.host === new URL(baseURL).host, () => {});
   await page.goto("./");
   await page.evaluate(() => {
     const section = document.getElementById("processing")!;
@@ -316,6 +374,8 @@ test("real worker processes the reference WAV locally, cancels and retries", asy
   try {
     expect(requests.some((request) => /\.onnx|\.wasm|separation\.worker/.test(request.url))).toBe(false);
     await page.locator("#file-input").setInputFiles(fixture);
+    await expect(page.locator("#processing")).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("studio-real-processing.png"), fullPage: true });
     const first = await waitForResult();
     expect(first).toMatchObject({
       type: "audio/wav", riff: "RIFF", format: 1, channels: 2, bits: 16,

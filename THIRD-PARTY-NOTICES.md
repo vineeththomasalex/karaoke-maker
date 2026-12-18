@@ -12,7 +12,7 @@ The application's license does not override the separate rights below.
 | ONNX Runtime Web / Common 1.31.1 | MIT, with upstream third-party terms | [Runtime license](public/licenses/onnxruntime-MIT.txt), [complete upstream notices](public/licenses/onnxruntime-ThirdPartyNotices.txt) |
 | fft.js 4.0.4 | MIT | [fft.js license](public/licenses/fft.js-MIT.txt) |
 | Four CC0 sample recordings | CC0 1.0 Universal | [CC0 legal text](public/licenses/CC0-1.0.txt) |
-| Three public-domain sample recordings | U.S. public-domain basis; territorial limits apply | [Per-recording provenance](public/licenses/THIRD-PARTY-NOTICES.txt) |
+| One public-domain sample recording | U.S. public-domain basis; territorial limits apply | [Per-recording provenance](public/licenses/THIRD-PARTY-NOTICES.txt) |
 
 [Spleeter's paper](https://github.com/deezer/spleeter/blob/master/paper.md)
 explicitly includes the pretrained models in its MIT licensing statement.
@@ -23,8 +23,7 @@ the browser TypeScript adaptations.
 
 The [sample manifest](public/samples/manifest.json) records each title, creator
 or performer, source, rights label, AI-generated status, and paired asset URLs.
-The Army recording is an **instrumental control / little vocal detected** example,
-not evidence of successful vocal removal. Jamespetts is the uploader of the
+Jamespetts is the uploader of the
 AI Rock Music collection, not an asserted human singer.
 
 No sample license grants rights to unrelated user-selected audio. Names,
