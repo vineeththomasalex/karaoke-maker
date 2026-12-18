@@ -2,19 +2,6 @@
   "version": 1,
   "songs": [
     {
-      "id": "auld-lang-syne",
-      "title": "Auld Lang Syne",
-      "artist": "Frank C. Stanley",
-      "style": "Historic vocal / traditional song",
-      "license": "Public domain in the United States; see source for other territories",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg",
-      "aiGenerated": false,
-      "note": "1910 recording. Digitization: UCSB Cylinder Audio Archive, Cylinder 4410; click removal by Adam Cuerden. Experimental separation; recording noise and residual vocals may remain.",
-      "original": "samples/auld-lang-syne-original.ogg",
-      "karaoke": "samples/auld-lang-syne-karaoke.ogg",
-      "duration": 141.54570833333332
-    },
-    {
       "id": "war",
       "title": "War",
       "artist": "Maarten Schellekens",
@@ -69,19 +56,6 @@
       "original": "samples/wikipedia-ai-song-original.ogg",
       "karaoke": "samples/wikipedia-ai-song-karaoke.ogg",
       "duration": 41.71997916666667
-    },
-    {
-      "id": "army-choral-march",
-      "title": "The Army Goes Rolling Along",
-      "artist": "United States Army Ceremonial Band",
-      "style": "Military march / instrumental control",
-      "license": "Public domain in the United States (U.S. government work)",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Army_goes_rolling_along.ogg",
-      "aiGenerated": false,
-      "note": "Instrumental control / little vocal detected: the estimated vocal stem was essentially silent. This pair is not evidence of vocal-removal quality. U.S. public-domain status is not a worldwide claim.",
-      "original": "samples/army-choral-march-original.ogg",
-      "karaoke": "samples/army-choral-march-karaoke.ogg",
-      "duration": 65.3333125
     },
     {
       "id": "navy-solo-vocal",
